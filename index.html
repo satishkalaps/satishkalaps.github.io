@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish Kalapatapu — IT Leader &amp; AI/ML Practitioner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --bg-card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.15);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #6b6b6b;
+  --accent: #00d4aa;
+  --accent-dim: rgba(0,212,170,0.12);
+  --accent-warm: #f0b040;
+  --accent-warm-dim: rgba(240,176,64,0.12);
+  --glow: rgba(0,212,170,0.06);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--text-secondary);
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 60px;
+}
+.nav-logo { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text-tertiary); font-size: 0.82rem; font-weight: 400; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text-primary); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 20px; height: 1.5px; background: var(--text-secondary); margin: 4px 0; transition: 0.3s; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; overflow: hidden; padding: 120px 2rem 80px;
+}
+.hero::before {
+  content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: auto 1fr; gap: 5rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-photo img {
+  width: 220px; height: 220px; border-radius: 50%;
+  object-fit: cover; object-position: center top;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 80px rgba(0,212,170,0.08);
+}
+.hero-text h1 { font-size: 3.2rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.5rem; }
+.hero-role { font-size: 1.15rem; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+.hero-summary { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; max-width: 580px; margin-bottom: 2rem; }
+.hero-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.4rem; border-radius: 8px;
+  font-size: 0.82rem; font-weight: 500; text-decoration: none;
+  font-family: var(--font); transition: all 0.2s; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--text-primary); color: var(--bg); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+/* SECTIONS */
+section { padding: 5.5rem 2rem; position: relative; }
+section::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 3.5rem; }
+.section-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-weight: 500; margin-bottom: 0.6rem; display: block; }
+.section-title { font-size: 2.2rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.04em; margin-bottom: 0.75rem; }
+.section-subtitle { font-size: 1rem; color: var(--text-tertiary); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+/* ABOUT */
+.about-content { max-width: 740px; margin: 0 auto; }
+.about-content p { font-size: 1.02rem; color: var(--text-secondary); line-height: 1.9; }
+.about-content p + p { margin-top: 1.25rem; }
+
+/* STATS BAR */
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 3rem; }
+.stat-item { text-align: center; padding: 2rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); }
+.stat-number { font-size: 2rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.03em; }
+.stat-number span { color: var(--accent); }
+.stat-label { font-size: 0.78rem; color: var(--text-tertiary); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CORE COMPETENCIES */
+.competency-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 800px; margin: 0 auto; }
+.competency-tag {
+  padding: 0.5rem 1.1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 400;
+  background: transparent; color: var(--text-secondary); border: 1px solid var(--border);
+  transition: border-color 0.2s, color 0.2s;
+}
+.competency-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+/* HIGHLIGHTS */
+.highlights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.highlight-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 2rem; transition: border-color 0.3s;
+}
+.highlight-card:hover { border-color: var(--border-hover); }
+.highlight-metric { font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.highlight-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+.highlight-company { font-size: 0.72rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.75rem; }
+
+/* EXPERIENCE */
+.timeline { position: relative; max-width: 900px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.timeline-item { padding-left: 2.5rem; margin-bottom: 3rem; position: relative; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -4px; top: 8px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg);
+}
+.timeline-period { font-size: 0.75rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.25rem; }
+.timeline-role { font-size: 1.15rem; font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 0.15rem; }
+.timeline-company { font-size: 0.9rem; color: var(--text-tertiary); margin-bottom: 0.75rem; }
+.timeline-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8; }
+.timeline-earlier { font-size: 0.85rem; color: var(--text-tertiary); padding-left: 2.5rem; font-style: italic; }
+
+/* EDUCATION */
+.edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.edu-card {
+  background: var(--bg-card); padding: 2rem; border: 1px solid var(--border);
+  border-radius: 12px; transition: border-color 0.3s;
+}
+.edu-card:hover { border-color: var(--border-hover); }
+.edu-card.full-width { grid-column: 1 / -1; }
+.edu-institution { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.edu-title { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; line-height: 1.4; letter-spacing: -0.01em; }
+.edu-tag { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 4px; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.75rem; text-transform: uppercase; }
+.edu-tag.strategy { background: var(--accent-warm-dim); color: var(--accent-warm); }
+.edu-tag.technical { background: var(--accent-dim); color: var(--accent); }
+.edu-tag.degree { background: rgba(130,130,255,0.12); color: #9999ff; }
+.edu-topics { font-size: 0.82rem; color: var(--text-tertiary); line-height: 1.8; }
+
+/* CERTIFICATIONS */
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.cert-item {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.1rem 1.25rem; font-size: 0.85rem; color: var(--text-secondary);
+  transition: border-color 0.2s;
+}
+.cert-item:hover { border-color: var(--border-hover); }
+.cert-category { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 0.25rem; }
+
+/* TECH SKILLS */
+.tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+.tech-group h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-tertiary); font-weight: 500; margin-bottom: 1rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.skill-tag {
+  padding: 0.38rem 0.8rem; border-radius: 6px; font-size: 0.8rem; font-weight: 400;
+  background: transparent; color: var(--text-secondary); border: 1px solid var(--border);
+  transition: border-color 0.2s, color 0.2s;
+}
+.skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+/* PROJECTS */
+.project-filters { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; justify-content: center; }
+.filter-btn {
+  padding: 0.42rem 0.95rem; border-radius: 6px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-tertiary); cursor: pointer;
+  font-size: 0.8rem; font-weight: 400; font-family: var(--font); transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--border-hover); color: var(--text-secondary); }
+.filter-btn.active { background: var(--text-primary); color: var(--bg); border-color: var(--text-primary); }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.project-card {
+  background: var(--bg-card); border-radius: 12px; padding: 2rem;
+  border: 1px solid var(--border); transition: border-color 0.3s;
+}
+.project-card:hover { border-color: var(--border-hover); }
+.project-card.hidden { display: none; }
+.project-course { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.project-title { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.85rem; line-height: 1.35; letter-spacing: -0.02em; }
+.project-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); font-weight: 500; margin-bottom: 0.25rem; margin-top: 0.75rem; }
+.project-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.75; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 1rem; }
+.project-tag { padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; background: rgba(255,255,255,0.04); color: var(--text-tertiary); border: 1px solid var(--border); }
+.project-link {
+  display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 1rem;
+  padding: 0.38rem 0.85rem; border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text-secondary); text-decoration: none; font-size: 0.75rem; font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+}
+.project-link:hover { border-color: var(--accent); color: var(--accent); }
+.project-link svg { width: 12px; height: 12px; }
+
+/* CONTACT */
+.cta-bottom { text-align: center; padding: 7rem 2rem; position: relative; }
+.cta-bottom::before {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-bottom h2 { font-size: 2.2rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.04em; margin-bottom: 1rem; position: relative; }
+.cta-bottom p { color: var(--text-tertiary); font-size: 0.95rem; margin-bottom: 2rem; position: relative; }
+.contact-links { display: flex; justify-content: center; gap: 1rem; position: relative; flex-wrap: wrap; }
+.contact-link {
+  display: flex; align-items: center; gap: 0.45rem; text-decoration: none;
+  color: var(--text-tertiary); font-size: 0.85rem; font-weight: 400;
+  padding: 0.55rem 1.1rem; border-radius: 8px; border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.contact-link:hover { border-color: var(--border-hover); color: var(--text-primary); }
+.contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--text-tertiary); }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
+  .hero-photo { display: flex; justify-content: center; }
+  .hero-summary { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-text h1 { font-size: 2.5rem; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .highlights-grid { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .edu-card.full-width { grid-column: auto; }
+  .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  .tech-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px); padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); gap: 0.75rem; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: block; }
+  .hero { min-height: auto; padding: 100px 1.5rem 60px; }
+  .hero-photo img { width: 160px; height: 160px; }
+  .hero-text h1 { font-size: 1.9rem; }
+  .section-title { font-size: 1.7rem; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .contact-links { flex-direction: column; align-items: center; }
+  .hero-actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Satish Kalapatapu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">AI/ML Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-photo reveal">
+      <img id="headshot" src="data:image/jpeg;base64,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" alt="Satish Kalapatapu">
+    </div>
+    <div class="hero-text reveal">
+      <h1>Satish Kalapatapu</h1>
+      <p class="hero-role">VP, IT Business Systems</p>
+      <p class="hero-summary">Senior technology leader with 25+ years driving enterprise transformation through CRM, business intelligence, and integration services — now combining that experience with hands-on AI and machine learning skills built through programs at MIT and UT Austin.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View AI/ML Projects</a>
+        <a href="#experience" class="btn btn-ghost">Career Journey</a>
+        <a href="https://www.linkedin.com/in/satishkalapatapu/" target="_blank" class="btn btn-ghost">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">About</span>
+      <h2 class="section-title">Business outcomes through technology</h2>
+    </div>
+    <div class="about-content reveal">
+      <p>I'm a senior technology leader with 25+ years of experience delivering enterprise application services, strategic planning, and program execution. My career has been defined by a consistent focus on aligning technology investments with business value — whether that's implementing Salesforce across a global organization, building enterprise-wide data warehousing and BI capabilities, or transforming customer service through omni-channel digital solutions.</p>
+      <p>At Zenith American Solutions, I lead IT Business Systems encompassing CRM, business intelligence, systems integrations, and contact center technology. At Verifone, I spent 17 years scaling CRM and service logistics platforms across the Americas, Europe, and Asia-Pacific, delivering measurable impact including $12M in service transformation savings, 95% sales forecasting accuracy, and $1.2M in recovered revenue leakage.</p>
+      <p>Currently, I'm driving multiple AI initiatives at Zenith — deploying Azure Document Intelligence to automate document extraction and structured data integration, and developing integrated AI Agents to serve as a single-pane-of-glass across operations, information retrieval, and actionable workflows. I've also made a deliberate investment in AI and machine learning through programs at MIT and UT Austin spanning business strategy, ensemble methods, neural networks, NLP, RAG pipelines, computer vision, model deployment, and agentic AI. I believe the leaders shaping the next era of enterprise technology are those who can bridge the strategic conversation about AI with the technical reality of building and deploying at scale.</p>
+    </div>
+    <div class="stats-bar reveal">
+      <div class="stat-item"><div class="stat-number">25<span>+</span></div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-number">12<span>+</span></div><div class="stat-label">Certifications</div></div>
+      <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">AI/ML Programs</div></div>
+      <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Continents Led Teams</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE COMPETENCIES -->
+<section id="competencies">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Core Competencies</span>
+      <h2 class="section-title">What I bring to the table</h2>
+    </div>
+    <div class="competency-tags reveal">
+      <span class="competency-tag">Systems Strategy</span>
+      <span class="competency-tag">M&amp;A Integrations</span>
+      <span class="competency-tag">Technology Lifecycle Management</span>
+      <span class="competency-tag">Systems Architecture &amp; Design</span>
+      <span class="competency-tag">Portfolio &amp; Project Management</span>
+      <span class="competency-tag">IT Service Management</span>
+      <span class="competency-tag">Lead-to-Contract</span>
+      <span class="competency-tag">Sales Forecasting</span>
+      <span class="competency-tag">Customer Service &amp; KCS</span>
+      <span class="competency-tag">Field Service Management</span>
+      <span class="competency-tag">Service Logistics &amp; Warranty</span>
+      <span class="competency-tag">Agile Software Delivery</span>
+      <span class="competency-tag">Data Engineering</span>
+      <span class="competency-tag">Business Intelligence</span>
+      <span class="competency-tag">Talent Management</span>
+      <span class="competency-tag">AI Strategy &amp; Roadmapping</span>
+      <span class="competency-tag">Change Management</span>
+      <span class="competency-tag">Health &amp; Retirement Benefits Administration</span>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER HIGHLIGHTS -->
+<section id="highlights">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Career Highlights</span>
+      <h2 class="section-title">Measurable impact</h2>
+      <p class="section-subtitle">Quantified results across CRM, digital transformation, and enterprise systems.</p>
+    </div>
+    <div class="highlights-grid reveal">
+      <div class="highlight-card">
+        <div class="highlight-metric">20% → 70%+ Digital Adoption</div>
+        <div class="highlight-text">Transformed self-service digital experiences with omni-channel solutions, driving adoption across clients, employers, and health providers while reducing cost of services.</div>
+        <div class="highlight-company">Zenith American Solutions</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-metric">1,500+ Hours Saved Monthly</div>
+        <div class="highlight-text">Delivered company-wide business intelligence with an enterprise data warehouse and Power BI dashboards, enabling data-driven decisions and significant labor savings.</div>
+        <div class="highlight-company">Zenith American Solutions</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-metric">$200K/Month Savings</div>
+        <div class="highlight-text">Implementing Azure Document Intelligence to automate extraction of employer contributions and other documents into structured formats for downstream system integrations.</div>
+        <div class="highlight-company">Zenith American Solutions</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-metric">50% → 95% Forecast Accuracy</div>
+        <div class="highlight-text">Led global Salesforce.com rollout spanning lead generation, account management, and revenue forecasting to dramatically improve sales productivity.</div>
+        <div class="highlight-company">Verifone Systems</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-metric">$12M in Savings</div>
+        <div class="highlight-text">Led the IT workstream for a company-wide program transforming service logistics, depot repair, and warranty management into a best-in-class lean model.</div>
+        <div class="highlight-company">Verifone Systems</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-metric">$1.2M Revenue Recovered</div>
+        <div class="highlight-text">Identified and eliminated annual revenue leakage by implementing FinancialForce PSA for professional services organizations across UK, U.S., and Canada.</div>
+        <div class="highlight-company">Verifone Systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Experience</span>
+      <h2 class="section-title">Professional journey</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-period">2019 — Present</div>
+        <div class="timeline-role">VP, IT Business Systems</div>
+        <div class="timeline-company">Zenith American Solutions · Johns Creek, GA</div>
+        <div class="timeline-desc">Overseeing delivery of technology solutions across CRM, business intelligence, systems integrations, and contact center. Advocated and implemented Salesforce.com for sales, client services, and operations. Architected a multi-year BI strategy with a common data layer, ETL from 15+ benefits systems, and Power BI visualization. Led digital transformation driving self-service adoption from 20% to 70%+, implementing Dialpad Contact Center with integrations across 15+ systems-of-record. Delivered a modern Board Management Portal for Trustees. Implementing Azure Document Intelligence to automate document extraction and structured data integration, targeting $200K/month in savings. Developing integrated AI Agents for operations as a single-pane-of-glass for information retrieval and actionable workflows. Drove adoption of Azure DevOps and FreshService for ITSM and agile delivery.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">2013 — 2019</div>
+        <div class="timeline-role">Senior Director, IT CRM Systems</div>
+        <div class="timeline-company">Verifone Systems · San Jose, CA &amp; Alpharetta, GA</div>
+        <div class="timeline-desc">Led global CRM and service logistics portfolio spanning Salesforce.com, Amdocs, and partner integrations across the Americas, Europe, Asia, Australia &amp; New Zealand. Served on M&amp;A due diligence teams. Delivered Service Cloud for European support (saving $550K/year with 150% CSAT improvement). Directed a $2M+ merchant onboarding digitization project reducing activation from 8 weeks to under 2 weeks.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">2008 — 2012</div>
+        <div class="timeline-role">Director, IT Business Solutions</div>
+        <div class="timeline-company">Verifone Systems · San Jose, CA</div>
+        <div class="timeline-desc">Led customer service technology for Americas, Europe, and APAC. Saved $750K in vendor costs through Amdocs migration. Created B2B integrations for merchant onboarding across Australia, New Zealand, South Africa, Brazil, and Mexico. Deployed Salesforce for HR People Services.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">2002 — 2007</div>
+        <div class="timeline-role">Manager &amp; CRM Architect, IT Business Solutions</div>
+        <div class="timeline-company">Verifone Systems · San Jose, CA</div>
+        <div class="timeline-desc">Led CRM implementations across U.S., UK, Mexico, Brazil, and Canada. Spearheaded migration from Great Plains and MS CRM to Oracle EBS and Clarify CRM. Architected solutions for sharing support tickets, service orders, and inventory across Verifone, clients, and service providers.</div>
+      </div>
+    </div>
+    <p class="timeline-earlier reveal">Previously: Business Systems Analyst (Division of HP) at Verifone · Sr. Software Engineer at Verifone India · Sr. Software Engineer at Integra Micro Systems</p>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Education</span>
+      <h2 class="section-title">Academic foundation</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card full-width">
+        <p class="edu-institution">Gulbarga University, India</p>
+        <h3 class="edu-title">Bachelor's Degree in Computer Science &amp; Engineering</h3>
+        <span class="edu-tag degree">Degree</span>
+      </div>
+      <div class="edu-card">
+        <p class="edu-institution">MIT</p>
+        <h3 class="edu-title">AI Implications for Business Strategy</h3>
+        <span class="edu-tag strategy">Strategy</span>
+        <p class="edu-topics">AI definitions &amp; history · ML business applications · Generative AI · Robotics · Porter's framework · AI ethics · Human-computer collaboration · Strategic roadmapping</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-institution">UT Austin McCombs</p>
+        <h3 class="edu-title">PG Program in AI &amp; Machine Learning: Business Applications</h3>
+        <span class="edu-tag technical">Technical</span>
+        <p class="edu-topics">Python · Ensemble methods · Neural networks · Deep learning · NLP &amp; RAG · Computer vision · Transfer learning · ML pipelines</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-institution">UT Austin McCombs</p>
+        <h3 class="edu-title">PG Program in AI Agents for Business Applications</h3>
+        <span class="edu-tag technical">Technical</span>
+        <p class="edu-topics">AI agents · Autonomous systems · Agentic workflows · Business automation · LLM-powered apps · Multi-agent architectures</p>
+        <p class="edu-topics" style="color:var(--accent);font-size:0.8rem;margin-top:0.5rem;">Expected June 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Certifications</span>
+      <h2 class="section-title">Professional credentials</h2>
+    </div>
+    <div class="certs-grid reveal">
+      <div class="cert-item"><div class="cert-category">Cloud</div>AWS Certified Cloud Practitioner</div>
+      <div class="cert-item"><div class="cert-category">Agile</div>Certified Scrum Master</div>
+      <div class="cert-item"><div class="cert-category">ITSM</div>ITIL 4 Foundation</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Administrator</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>App Builder</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Sales Cloud</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Service Cloud</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Experience Cloud</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Sharing &amp; Visibility Architect</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Developer I</div>
+      <div class="cert-item"><div class="cert-category">Salesforce</div>Developer (Retired)</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Technical Skills</span>
+      <h2 class="section-title">Technologies &amp; platforms</h2>
+    </div>
+    <div class="tech-grid reveal">
+      <div class="tech-group">
+        <h3>AI &amp; Machine Learning</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">TensorFlow / Keras</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">XGBoost</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">ChromaDB</span>
+          <span class="skill-tag">Hugging Face</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">Pandas / NumPy</span>
+          <span class="skill-tag">Matplotlib / Seaborn</span>
+          <span class="skill-tag">NLP &amp; RAG</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">MCP Servers</span>
+          <span class="skill-tag">Claude Code</span>
+          <span class="skill-tag">Jupyter / Colab</span>
+        </div>
+      </div>
+      <div class="tech-group">
+        <h3>CRM &amp; Enterprise Platforms</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Salesforce.com (Multi-Cloud)</span>
+          <span class="skill-tag">FinancialForce PSA</span>
+          <span class="skill-tag">Pardot</span>
+          <span class="skill-tag">Amdocs CRM</span>
+          <span class="skill-tag">Apex / Visualforce</span>
+          <span class="skill-tag">LWC</span>
+          <span class="skill-tag">SOQL / SOSL</span>
+          <span class="skill-tag">Oracle EBS</span>
+        </div>
+      </div>
+      <div class="tech-group">
+        <h3>Data &amp; Integration</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">SAP Business Objects</span>
+          <span class="skill-tag">Informatica Cloud &amp; PowerCenter</span>
+          <span class="skill-tag">SSIS</span>
+          <span class="skill-tag">Oracle BPEL</span>
+          <span class="skill-tag">REST &amp; SOAP APIs</span>
+          <span class="skill-tag">SOA / Microservices</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL</span>
+        </div>
+      </div>
+      <div class="tech-group">
+        <h3>DevOps &amp; Platforms</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">FreshService</span>
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">Office 365 / SharePoint</span>
+          <span class="skill-tag">C / Java / VB</span>
+          <span class="skill-tag">.NET / C#</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI/ML PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">AI/ML Portfolio</span>
+      <h2 class="section-title">Hands-on projects</h2>
+      <p class="section-subtitle">Strategy, classification, deep learning, NLP, computer vision, model deployment, and agentic AI.</p>
+    </div>
+    <div class="project-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="mit">MIT — Strategy</button>
+      <button class="filter-btn" data-filter="utaiml">UT Austin — AIML</button>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal" data-course="mit">
+        <p class="project-course">MIT — AI Implications for Business Strategy</p>
+        <h3 class="project-title">AI &amp; RPA Strategic Roadmap for Benefits Administration</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Develop a strategic AI/RPA implementation roadmap for a third-party benefits administrator to achieve competitive advantage through cost reduction, enhanced member experiences, and operational efficiency.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">Analyzed the organization's technology landscape across multiple legacy systems. Designed a three-pillar initiative with a phased 36-month rollout. Established KPIs including 75% claims auto-adjudication, 50% cost reduction, and 15% CSAT improvement.</p>
+        <div class="project-tags"><span class="project-tag">AI Strategy</span><span class="project-tag">RPA</span><span class="project-tag">Porter's Framework</span><span class="project-tag">Change Management</span><span class="project-tag">Governance</span></div>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · Python Foundations</p>
+        <h3 class="project-title">FoodHub — Food Delivery Data Analysis</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Analyze order data for a NYC food delivery aggregator to understand demand patterns, delivery performance, and customer behavior.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">EDA on 1,898 orders across 178 restaurants. Analyzed cuisine popularity, delivery times, cost patterns, and ratings. Provided actionable business recommendations.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Pandas</span><span class="project-tag">NumPy</span><span class="project-tag">Matplotlib</span><span class="project-tag">Seaborn</span><span class="project-tag">EDA</span></div>
+        <a href="https://github.com/satishkalaps/ai-ml-portfolio/blob/main/python-foundations/FoodHub_Data_Analysis.ipynb" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View Notebook</a>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · Ensemble Methods</p>
+        <h3 class="project-title">EasyVisa — Visa Approval Prediction</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Build a classification model to streamline visa approvals by predicting certification likelihood from employer and employee attributes.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">Analyzed 25,480 applications. Compared Decision Tree, Random Forest, Bagging, AdaBoost, Gradient Boosting, and Stacking. Addressed imbalance with SMOTE. Tuned with GridSearchCV. Selected Gradient Boosting.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Scikit-learn</span><span class="project-tag">XGBoost</span><span class="project-tag">Ensemble Methods</span><span class="project-tag">SMOTE</span><span class="project-tag">GridSearchCV</span></div>
+        <a href="https://github.com/satishkalaps/ai-ml-portfolio/blob/main/ensemble-methods/EasyVisa_Visa_Approval.ipynb" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View Notebook</a>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · Neural Networks</p>
+        <h3 class="project-title">ReneWind — Wind Turbine Failure Prediction</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Build a neural network to predict generator failures from sensor data for predictive maintenance.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">20,000 observations, 40 sensor features, 94/6 class imbalance. Iterated architectures with SGD vs. Adam, class weighting, and dropout. Selected Adam with balanced data to maximize recall.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">TensorFlow</span><span class="project-tag">Keras</span><span class="project-tag">Neural Networks</span><span class="project-tag">Predictive Maintenance</span></div>
+        <a href="https://github.com/satishkalaps/ai-ml-portfolio/blob/main/neural-networks/ReneWind_Turbine_Failure.ipynb" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View Notebook</a>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · NLP &amp; RAG</p>
+        <h3 class="project-title">Healthcare RAG — Medical Knowledge Assistant</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Develop a RAG-based AI solution using the Merck Manual to deliver grounded clinical answers for healthcare professionals.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">Full RAG pipeline: chunked 4,000+ page PDF with LangChain, embeddings via SentenceTransformers, ChromaDB vector store, Mistral-7B LLM. Demonstrated domain-grounded context dramatically reduced hallucinations.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">LangChain</span><span class="project-tag">ChromaDB</span><span class="project-tag">Mistral-7B</span><span class="project-tag">RAG</span><span class="project-tag">NLP</span></div>
+        <a href="https://github.com/satishkalaps/ai-ml-portfolio/blob/main/nlp-rag/Healthcare_RAG_Assistant.ipynb" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View Notebook</a>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · Computer Vision</p>
+        <h3 class="project-title">HelmNet — Safety Helmet Detection</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Build an image classifier for automated safety helmet compliance monitoring in construction environments.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">4,125 images, two classes. Compared simple CNN with three VGG-16 transfer learning variants. Selected VGG-16 with FFNN for best accuracy and generalization.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">TensorFlow</span><span class="project-tag">Keras</span><span class="project-tag">CNN</span><span class="project-tag">VGG-16</span><span class="project-tag">Transfer Learning</span></div>
+        <a href="https://github.com/satishkalaps/ai-ml-portfolio/blob/main/computer-vision/HelmNet_Helmet_Detection.ipynb" target="_blank" class="project-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View Notebook</a>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · Model Deployment</p>
+        <h3 class="project-title">SuperKart — Retail Sales Forecasting &amp; Deployment</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Build and deploy an end-to-end sales forecasting solution for a multi-city retail chain to optimize inventory management and regional sales strategy.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">Analyzed 8,763 product-store records across 12 attributes. Compared Random Forest, tuned Random Forest, XGBoost, and tuned XGBoost. Serialized the final model with joblib, built a Flask REST API backend, and deployed a Streamlit frontend — both containerized with Docker and hosted on Hugging Face Spaces.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">XGBoost</span><span class="project-tag">Scikit-learn</span><span class="project-tag">Flask</span><span class="project-tag">Streamlit</span><span class="project-tag">Docker</span><span class="project-tag">Hugging Face</span><span class="project-tag">Model Deployment</span></div>
+      </div>
+      <div class="project-card reveal" data-course="utaiml">
+        <p class="project-course">UT Austin — AIML · Agentic AI</p>
+        <h3 class="project-title">AI-Powered EHR Assistant — Patient Education Agent</h3>
+        <p class="project-label">Objective</p>
+        <p class="project-desc">Build a guardrailed, patient-facing AI assistant for a healthcare provider portal that explains EHR records in plain language while enforcing strict clinical safety boundaries.</p>
+        <p class="project-label">Work Done</p>
+        <p class="project-desc">Designed a single-agent ReAct system using LangGraph and GPT-4o. Built tools to query a SQLite EHR database (labs, medications, encounters, clinical notes) and CSV reference data. Implemented a safety policy engine to refuse diagnosis, block medication-change requests, and escalate red-flag symptoms. Validated across 5 test cases including lab explanation, medication education, visit summary, safety refusal, and emergency escalation.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">LangGraph</span><span class="project-tag">LangChain</span><span class="project-tag">GPT-4o</span><span class="project-tag">Agentic AI</span><span class="project-tag">SQLite</span><span class="project-tag">Healthcare AI</span><span class="project-tag">ReAct</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="cta-bottom">
+  <div class="section-inner reveal">
+    <span class="section-label">Get in Touch</span>
+    <h2>Let's connect</h2>
+    <p>Open to discussing technology leadership, AI strategy, or new opportunities.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/satishkalapatapu/" target="_blank" class="contact-link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:satish.kalapatapu@gmail.com" class="contact-link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Satish Kalapatapu</footer>
+
+<script>
+const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*100);observer.unobserve(e.target);}});
+},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.course!==f));
+  });
+});
+
+const sections=document.querySelectorAll('section[id]'),navAnchors=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';sections.forEach(s=>{if(scrollY>=s.offsetTop-100)cur=s.id;});
+  navAnchors.forEach(a=>a.style.color=a.getAttribute('href')==='#'+cur?'#fff':'');
+});
+</script>
+</body>
+</html>
